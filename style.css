@@ -1,0 +1,212 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #063f2e;
+    color: #e9dfb4;
+}
+
+.menu {
+    width: 100%;
+    max-width: 900px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 35px 55px;
+
+    background:
+        linear-gradient(rgba(5, 62, 45, 0.92),
+        rgba(5, 62, 45, 0.92));
+    
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* ================= HEADER ================= */
+
+.header {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.logo-small {
+    color: white;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.chef-icon {
+    font-size: 35px;
+    color: #e8ddb1;
+    margin-bottom: 5px;
+}
+
+.header h1 {
+    font-size: 72px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #e8ddb1;
+}
+
+
+/* ================= FOOD ITEM ================= */
+
+.food-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: relative;
+    z-index: 2;
+
+    margin: 25px 0;
+    min-height: 190px;
+}
+
+
+/* ================= IMAGE ================= */
+
+.food-image {
+    width: 250px;
+    height: 190px;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    flex-shrink: 0;
+}
+
+.food-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: transform 0.4s ease;
+}
+
+.food-image img:hover {
+    transform: scale(1.08);
+}
+
+
+/* ================= TEXT ================= */
+
+.food-info {
+    width: 48%;
+    padding: 25px;
+    background: #064b36;
+
+    border-radius: 0 100px 100px 0;
+}
+
+.burger .food-info,
+.spaghetti .food-info {
+    border-radius: 100px 0 0 100px;
+}
+
+.food-info h2 {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #e8ddb1;
+}
+
+.food-info p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #e9e3ca;
+}
+
+
+/* ================= DECORATIVE CENTER ================= */
+
+.menu::before {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    top: 260px;
+
+    transform: translateX(-50%);
+
+    width: 160px;
+    height: 850px;
+
+    background: #e8ddb1;
+
+    z-index: 0;
+}
+
+
+/* ================= FOOTER ================= */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+
+    position: relative;
+    z-index: 3;
+
+    margin-top: 25px;
+
+    color: white;
+    font-size: 14px;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 700px) {
+
+    .menu {
+        padding: 25px 20px;
+    }
+
+    .header h1 {
+        font-size: 45px;
+    }
+
+    .menu::before {
+        display: none;
+    }
+
+    .food-item {
+        flex-direction: column;
+        gap: 15px;
+        margin: 40px 0;
+    }
+
+    .food-item:nth-child(even) {
+        flex-direction: column-reverse;
+    }
+
+    .food-image {
+        width: 210px;
+        height: 210px;
+    }
+
+    .food-info {
+        width: 100%;
+        text-align: center;
+        border-radius: 50px !important;
+    }
+
+    .food-info h2 {
+        font-size: 27px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
